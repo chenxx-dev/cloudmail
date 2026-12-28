@@ -11,6 +11,7 @@ on:
 jobs:
   Deploy-cloud-mail:
     name: 🏗️ Build and Deploy
+    environment: CLOUDFLARE_API_TOKEN
     runs-on: ubuntu-latest
 
     env:
@@ -18,7 +19,7 @@ jobs:
       DOMAIN: ${{ secrets.DOMAIN || vars.DOMAIN }}
       ADMIN: ${{ secrets.ADMIN || vars.ADMIN }}
       PASSWORD: ${{ secrets.PASSWORD || vars.PASSWORD }}
-      JWT_SECRET: “CLOUDFLARE”   #${{ secrets.JWT_SECRET || vars.JWT_SECRET }}
+      JWT_SECRET: ${{ secrets.JWT_SECRET || vars.JWT_SECRET }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN || vars.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
       D1_DATABASE_ID: ${{ secrets.D1_DATABASE_ID || vars.D1_DATABASE_ID }}
@@ -69,7 +70,6 @@ jobs:
             exit 1
           fi
 
-          echo $DOMAIN
           if ! jq -e 'type == "array"' <<< "$DOMAIN" ; then
             echo "❌ DOMAIN variable must be a JSON array (e.g., [\"example.com\"])."
             exit 1
